@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -11,24 +10,18 @@ import {
 } from "@/components/ui/sheet";
 import { MenuIcon } from "lucide-react";
 import Link from "next/link";
+import { AuthStatus } from "./auth-status";
+import { useDialog } from "@/shared/store/dialog.store";
 
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/menu", label: "Menu" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-  { href: "/users", label: "Our Team" },
-];
-
-export function MobileMenu() {
-  const [open, setOpen] = useState(false);
+export function MobileMenu({ links }: { links: { href: string; label: string }[] }) {
+  const { open, setOpen } = useDialog("mobile-menu");
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger render={<Button variant="outline"><MenuIcon /></Button>} />
+      <SheetTrigger render={<Button variant="outline" className="text-foreground" aria-label="Открыть меню"><MenuIcon /></Button>} />
       <SheetContent side="left">
         <SheetHeader>
-          <SheetTitle className="font-playfair text-2xl">Menu Mobile</SheetTitle>
+          <SheetTitle className="font-playfair text-2xl">Menu</SheetTitle>
         </SheetHeader>
         <nav className="flex flex-1 flex-col gap-4 px-4">
           {links.map((link) => (
@@ -43,14 +36,7 @@ export function MobileMenu() {
           ))}
         </nav>
         <div className="p-4">
-          <Button
-            variant="outline"
-            className="w-full"
-            nativeButton={false}
-            render={<Link href="/auth/signin" onClick={() => setOpen(false)} />}
-          >
-            Sign In
-          </Button>
+          <AuthStatus onNavigate={() => setOpen(false)} />
         </div>
       </SheetContent>
     </Sheet>

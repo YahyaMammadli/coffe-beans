@@ -1,4 +1,3 @@
-// import { useEffect, useState } from "react"
 export interface User {
   id: number,
   name: string,
@@ -33,7 +32,7 @@ export default async function ProductPage() {
 
 
   return (
-    <div className="min-h-screen mt-20">
+    <div className="min-h-screen bg-[#1e1612] pt-24">
       <div className="text-center text-4xl font-playfair text-white">Our team</div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-10">
         {users.map((user)=> (

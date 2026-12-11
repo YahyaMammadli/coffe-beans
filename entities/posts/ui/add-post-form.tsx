@@ -16,16 +16,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { createPostSchema, type CreatePostSchema } from "../schema/posts.schema";
 import postsApi from "../services/posts.services";
+import { useDialog } from "@/shared/store/dialog.store";
 
 export function AddPostForm() {
   const router = useRouter();
-  const [open, setOpen] = useState(false);
+  const { open, setOpen } = useDialog("add-post");
 
-  // create form using zod and react-hook-form
   const { register, handleSubmit, formState: { errors } } = useForm<CreatePostSchema>({
     resolver: zodResolver(createPostSchema),
     defaultValues: {

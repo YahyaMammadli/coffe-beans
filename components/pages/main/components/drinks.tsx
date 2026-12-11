@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { AddToCartButton } from "@/components/cart/add-to-cart-button";
 import Image from "next/image";
 
 
@@ -26,7 +26,7 @@ export default function Drinks() {
               <h3 className="font-playfair text-xl font-bold text-brown">{d.name}</h3>
               <p className="mt-2 text-sm text-foreground">Coffee 50% | Milk 50%</p>
               <p className="mt-1 font-playfair text-lg font-bold text-brown">$8.50</p>
-              <Button href="#subscribe" className="mt-4">Order Now</Button>
+              <AddToCartButton product={{ id: `home-${d.name}`, name: d.name, price: 8.5 }} className="mt-4" />
             </div>
           </article>
         ))}

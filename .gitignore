@@ -45,3 +45,6 @@ next-env.d.ts
 /app/generated/prisma
 
 /app/generated/prisma
+
+# local user accounts (contains password hashes)
+/data

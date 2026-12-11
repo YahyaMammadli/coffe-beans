@@ -37,7 +37,7 @@ export default async function TeamPage({params}: {params: Promise<{username: str
     const user = await response.json()
 
     return (
-        <div className="min-h-screen mt-20 p-10">
+        <div className="min-h-screen bg-[#1e1612] px-10 pt-28 pb-10">
             <h1 className="text-center text-4xl font-playfair text-white">{user.name}</h1>
             <p className="text-center text-white mt-2">{user.bio}</p>
             <div className="mt-8">

@@ -21,14 +21,14 @@ import { useForm } from "react-hook-form";
 import { editPostSchema, type EditPostSchema } from "../schema/posts.schema";
 import postsApi from "../services/posts.services";
 import { Post } from "../types/posts.types";
+import { useDialog } from "@/shared/store/dialog.store";
 
 export function EditPostForm({ postId }: { postId: string }) {
   const router = useRouter();
-  const [open, setOpen] = useState(false);
+  const { open, setOpen } = useDialog(`edit-post-${postId}`);
   const [post, setPost] = useState<Post | null>(null);
 
 
-  // create form using zod and react-hook-form
   const { register, handleSubmit, reset, formState: { errors } } = useForm<EditPostSchema>({
     resolver: zodResolver(editPostSchema),
     defaultValues: {

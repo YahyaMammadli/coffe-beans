@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   experimental: {
     agentFeedback: true,
   },
@@ -16,8 +15,6 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    // permite some specific images from specific domain
-    // domains: ["stg-uploads.slidenest.com"],
 
     remotePatterns:[
       {

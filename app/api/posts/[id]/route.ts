@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/require-session";
 import { NextResponse } from "next/server";
 
 type RouteContext = {
@@ -6,16 +7,20 @@ type RouteContext = {
 }
 
 export async function GET(_request: Request, { params }: RouteContext) {
+    const denied = await requireAdmin();
+    if (denied) return denied;
+
     const { id } = await params;
-    const post = await prisma.posts.findUnique({
-        where: { id }
-    })
+    const post = await prisma.posts.findUnique({ where: { id } }).catch(() => null);
     if (!post) return NextResponse.json({ error: "Post not found" }, { status: 404 });
     return NextResponse.json(post);
    
 }
 
 export async function PATCH(request: Request, { params }: RouteContext) {
+    const denied = await requireAdmin();
+    if (denied) return denied;
+
     try {
         const { id } = await params;
         const { title, body } = await request.json();
@@ -26,11 +31,6 @@ export async function PATCH(request: Request, { params }: RouteContext) {
             where: { id },
             data: { title, body, updatedAt: new Date() }
 
-            // where: { id },
-            // data:{
-            //     ...(title !== undefined && { title }),
-            //     ...(body !== undefined && { body }),
-            // }
             
         })
         return NextResponse.json(updatedPost);
@@ -40,6 +40,9 @@ export async function PATCH(request: Request, { params }: RouteContext) {
 }
 
 export async function DELETE(request: Request, { params }: RouteContext) {
+    const denied = await requireAdmin();
+    if (denied) return denied;
+
     try {
         const { id } = await params;
         await prisma.posts.delete({

@@ -2,7 +2,6 @@ import { api } from "@/shared/api/api-instance";
 import { Post } from "../types/posts.types";
 
 const postsApi = {
-    // Fetch all posts
     getAllPosts: async () => {
         try {
             const response = await api.get<Post[]>('/posts');
@@ -13,7 +12,6 @@ const postsApi = {
         }
     },
 
-    // Fetch a single post
     getPostById: async (id: string) => {
         try {
             const response = await api.get<Post>(`/posts/${id}`);
@@ -24,7 +22,6 @@ const postsApi = {
         }
     },
 
-    // Create a new post
     createPost: async (post: Pick<Post, "title" | "body">) => {
         try {
             const response = await api.post<Post>('/posts', post);
@@ -35,7 +32,6 @@ const postsApi = {
         }
     },
 
-    //Update a post
     updatePost: async (id: string, post: Pick<Post, "title" | "body">) => {
         try {
             const response = await api.patch<Post>(`/posts/${id}`, post);
@@ -46,7 +42,6 @@ const postsApi = {
         }
     },
 
-    //Delete a post
     deletePost: async (id: string) => {
         try {
             const response = await api.delete<{ message: string }>(`/posts/${id}`);

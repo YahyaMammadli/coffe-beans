@@ -1,11 +1,9 @@
-
-
-import postsApi from "../services/posts.services";
+import { prisma } from "@/lib/prisma";
 import PostCard from "./post-card";
 import { AddPostForm } from "./add-post-form";
 
 export default async function PostsSection() {
-  const posts = await postsApi.getAllPosts();
+  const posts = await prisma.posts.findMany({ orderBy: { createdAt: "desc" } }).catch(() => []);
 
   return (
     <div >
