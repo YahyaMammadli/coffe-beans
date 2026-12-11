@@ -48,3 +48,8 @@ next-env.d.ts
 
 # local user accounts (contains password hashes)
 /data
+
+.cache
+.eslintcache
+.turbo
+.swc
