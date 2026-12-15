@@ -4,13 +4,15 @@ import useCartStore from "@/shared/store/cart.store";
 import { ShoppingCartIcon } from "lucide-react";
 import { useSession } from "next-auth/react";
 import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/i18n/routing";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { AuthStatus } from "./auth-status";
+import { LocaleSwitcher } from "./locale-switcher";
 import { MobileMenu } from "./mobile-menu";
 
 export default function Header() {
+  const t = useTranslations("Header");
   const pathname = usePathname();
   const { data: session } = useSession();
   const cartCount = useCartStore((state) => state.items.reduce((sum, item) => sum + item.quantity, 0));
@@ -24,13 +26,13 @@ export default function Header() {
   }, []);
 
   const links = [
-    { href: "/", label: "Home" },
-    { href: "/menu", label: "Menu" },
-    { href: "/about", label: "About" },
-    { href: "/contact", label: "Contact" },
-    { href: "/users", label: "Our Team" },
-    ...(session ? [{ href: "/profile", label: "Profile" }] : []),
-    { href: "/admin", label: "Admin" },
+    { href: "/", label: t("home") },
+    { href: "/menu", label: t("menu") },
+    { href: "/about", label: t("about") },
+    { href: "/contact", label: t("contact") },
+    { href: "/users", label: t("team") },
+    ...(session ? [{ href: "/profile", label: t("profile") }] : []),
+    { href: "/admin", label: t("admin") },
   ];
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
@@ -58,7 +60,7 @@ export default function Header() {
       </nav>
 
       <div className="flex items-center gap-4">
-        <Link href="/cart" className="relative p-1 hover:text-[#F9C06A]" aria-label={`Корзина: ${cartCount}`}>
+        <Link href="/cart" className="relative p-1 hover:text-[#F9C06A]" aria-label={t("cart", { count: cartCount })}>
           <ShoppingCartIcon className="size-6" />
           {cartCount > 0 && (
             <span className="absolute -top-1 -right-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#F9C06A] px-1 text-xs font-bold text-black">
@@ -66,6 +68,7 @@ export default function Header() {
             </span>
           )}
         </Link>
+        <LocaleSwitcher />
         <div className="hidden lg:block">
           <AuthStatus />
         </div>

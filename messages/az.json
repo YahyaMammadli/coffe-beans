@@ -1,0 +1,26 @@
+{
+    "HomePage": {
+        "title": "Salam dünya!",
+        "hero": {
+            "subtitle": "Bənzinizin gündələrini əhatə edən",
+            "title": "Coffee",
+            "description": "Ən yaxşı kofeyi başlamanızın ən yaxşı yolu kofe içməkdir. Ən yaxşı kofe tadlarınızı tapın. Biz müştərilərimiz üçün ən yaxşıyıq.",
+            "button": "Sifariş et"
+        }
+    },
+    "Header": {
+        "home": "Ana səhifə",
+        "menu": "Menyu",
+        "about": "Haqqımızda",
+        "contact": "Əlaqə",
+        "team": "Komandamız",
+        "profile": "Profil",
+        "admin": "Admin",
+        "signIn": "Daxil ol",
+        "register": "Qeydiyyat",
+        "signOut": "Çıxış",
+        "cart": "Səbət: {count}",
+        "openMenu": "Menyunu aç",
+        "language": "Dil"
+    }
+}

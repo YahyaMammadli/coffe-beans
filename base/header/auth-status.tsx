@@ -2,9 +2,12 @@
 
 import { Button } from "@/components/ui/button";
 import { signOut, useSession } from "next-auth/react";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
+import { useLocale, useTranslations } from "next-intl";
 
 export function AuthStatus({ onNavigate }: { onNavigate?: () => void }) {
+  const t = useTranslations("Header");
+  const locale = useLocale();
   const { data: session, status } = useSession();
 
   if (status === "loading") return <div className="h-8 w-20" />;
@@ -18,10 +21,10 @@ export function AuthStatus({ onNavigate }: { onNavigate?: () => void }) {
           nativeButton={false}
           render={<Link href="/login" onClick={onNavigate} />}
         >
-          Войти
+          {t("signIn")}
         </Button>
         <Button variant="primary" nativeButton={false} render={<Link href="/register" onClick={onNavigate} />}>
-          Регистрация
+          {t("register")}
         </Button>
       </div>
     );
@@ -32,8 +35,8 @@ export function AuthStatus({ onNavigate }: { onNavigate?: () => void }) {
       <Link href="/profile" onClick={onNavigate} className="font-playfair text-sm hover:underline">
         {session.user?.name}
       </Link>
-      <Button variant="outline" className="text-foreground" onClick={() => signOut({ callbackUrl: "/" })}>
-        Выйти
+      <Button variant="outline" className="text-foreground" onClick={() => signOut({ callbackUrl: `/${locale}` })}>
+        {t("signOut")}
       </Button>
     </div>
   );
